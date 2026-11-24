@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar.jsx';
-import { ScrollToTop } from './ScrollToTop.jsx';
+import { ScrollControls } from './ScrollControls.jsx';
 
 // Wide reports that read best full width — the sidebar closes to its icon rail
 // when one of these opens (it can still be opened with the toggle).
@@ -23,10 +23,11 @@ export function Layout() {
   return (
     <div className="flex h-screen overflow-hidden">
       <Sidebar collapsed={collapsed} onToggle={() => setCollapsed((c) => !c)} />
-      <main ref={mainRef} className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+      {/* app-scroll: ends the scrollbar above the floating scroll buttons (index.css) */}
+      <main ref={mainRef} className="app-scroll flex min-w-0 flex-1 flex-col overflow-y-auto">
         <Outlet />
       </main>
-      <ScrollToTop targetRef={mainRef} />
+      <ScrollControls targetRef={mainRef} />
     </div>
   );
 }

@@ -48,6 +48,10 @@
   ::-webkit-scrollbar-track { background: transparent; }
   ::-webkit-scrollbar-thumb { @apply bg-border rounded-full; }
   ::-webkit-scrollbar-thumb:hover { @apply bg-muted-fg/40; }
+
+  /* Page scroller (<main>): the scrollbar stops above the floating scroll
+     buttons (ScrollControls), so they sit right under it. */
+  .app-scroll::-webkit-scrollbar-track { margin-bottom: 136px; }
 }
 
 @layer utilities {
