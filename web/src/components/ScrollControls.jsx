@@ -98,7 +98,7 @@ export function ScrollControls({ targetRef }) {
       onContextMenu={(e) => e.preventDefault()}
       className={cn(
         'grid h-7 w-full touch-none select-none place-items-center transition duration-150',
-        off ? 'cursor-default text-fg/20' : 'text-fg/60 hover:scale-125 hover:text-primary active:scale-95',
+        off ? 'cursor-default text-fg/30' : 'text-fg/70 hover:scale-125 hover:text-primary active:scale-95',
       )}
     >
       {/* a faint halo in the page colour keeps the arrow readable over content */}
@@ -129,11 +129,13 @@ export function ScrollControls({ targetRef }) {
         <ArrowUp size={22} strokeWidth={2.5} className="relative transition-transform duration-300 group-hover:-translate-y-0.5" />
       </button>
 
-      {/* Up / Down — in the gutter right under the page scrollbar, no background */}
+      {/* Up / Down — in the gutter right under the page scrollbar, no background.
+          Kept a little above the bottom edge: on screens that cut off the last
+          strip of the window (e.g. a remote-desktop view) the lower arrow was hidden. */}
       <div
         aria-hidden={!pos.scrollable}
         className={cn(
-          'fixed bottom-1 right-0 z-40 flex w-[26px] flex-col transition-opacity duration-300',
+          'fixed bottom-8 right-0 z-40 flex w-[26px] flex-col transition-opacity duration-300',
           pos.scrollable ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
