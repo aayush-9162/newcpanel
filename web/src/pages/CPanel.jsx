@@ -16,7 +16,7 @@ import { useAuth } from '@/auth/AuthProvider';
 import {
   LayoutGrid, ExternalLink, ClipboardEdit, Sparkles, Search,
   // External tool icons
-  ListChecks, BarChart3, Globe2, Video, Store, FileBarChart, Clock, Truck, FileText, MessagesSquare, Package, PackageSearch, LineChart, Warehouse,
+  ListChecks, BarChart3, Globe2, Video, Store, FileBarChart, Clock, Truck, FileText, MessagesSquare, Package, PackageSearch, LineChart, Warehouse, ClipboardCheck,
 } from 'lucide-react';
 
 // ─── External tools (open in new tab) ────────────────────────────────────────
@@ -118,6 +118,14 @@ const TOOLS = [
     href: 'http://192.168.0.180:1218/',
     icon: Warehouse,
     accent: 'primary',
+    badge: 'NEW',
+  },
+  {
+    label: 'PO Scrub Report Auto',
+    description: 'Automated PO scrub report',
+    href: 'http://192.168.0.211:1219/#/scrub',
+    icon: ClipboardCheck,
+    accent: 'amber',
     badge: 'NEW',
   },
 ];
