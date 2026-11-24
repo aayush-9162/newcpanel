@@ -1,20 +1,21 @@
-// ScrollControls — floating scroll buttons shown on every page, tucked under
-// the page scrollbar at the bottom-right corner.
+// ScrollControls — scroll helpers shown on every page.
 //
 // The app scrolls inside <main> (see Layout), not the window, so this watches
 // that element. It gives:
-//   • Up / Down buttons — one click moves most of a screen; press and hold to
-//     keep scrolling. For anyone whose mouse wheel isn't working.
-//   • A "back to top" button that slides in once you've scrolled down a bit.
+//   • Up / Down arrows right under the page scrollbar — plain arrows, no
+//     background, like the arrows of a classic scrollbar. One click moves a
+//     little (about two notches of a mouse wheel); press and hold to keep
+//     scrolling. For anyone whose mouse wheel isn't working.
+//   • The floating "back to top" button, once you've scrolled down a bit.
 // Everything hides itself on pages short enough not to scroll.
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUp, ChevronUp, ChevronDown } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
-const STEP = 0.8;            // share of the visible height moved per click
+const STEP_PX = 180;         // moved per click
 const HOLD_DELAY_MS = 280;   // pressing longer than this starts hold-to-scroll
-const HOLD_SPEED = 900;      // px per second while held
+const HOLD_SPEED = 700;      // px per second while held
 
 export function ScrollControls({ targetRef }) {
   const [pos, setPos] = useState({ scrollable: false, atTop: true, atBottom: false, far: false });
@@ -76,12 +77,11 @@ export function ScrollControls({ targetRef }) {
       h.raf = requestAnimationFrame(frame);
     }, HOLD_DELAY_MS);
   };
-  // A plain click moves one step; after a hold the scrolling is already done.
+  // A plain click moves one small step; after a hold the scrolling is already done.
   const step = (dir) => {
     const h = hold.current;
     if (h.held) { h.held = false; return; }
-    const el = targetRef.current;
-    if (el) el.scrollBy({ top: dir * el.clientHeight * STEP, behavior: 'smooth' });
+    targetRef.current?.scrollBy({ top: dir * STEP_PX, behavior: 'smooth' });
   };
   const toTop = () => targetRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -97,24 +97,19 @@ export function ScrollControls({ targetRef }) {
       onClick={() => { if (off) hold.current.held = false; else step(dir); }}
       onContextMenu={(e) => e.preventDefault()}
       className={cn(
-        'grid h-8 w-8 touch-none select-none place-items-center rounded-full text-white transition duration-200',
-        off ? 'cursor-default opacity-40' : 'hover:bg-white/25 active:scale-90 active:bg-white/35',
+        'grid h-7 w-full touch-none select-none place-items-center transition duration-150',
+        off ? 'cursor-default text-fg/20' : 'text-fg/60 hover:scale-125 hover:text-primary active:scale-95',
       )}
     >
-      <Icon size={19} strokeWidth={2.75} />
+      {/* a faint halo in the page colour keeps the arrow readable over content */}
+      <Icon size={22} strokeWidth={3} className="drop-shadow-[0_0_2px_hsl(var(--bg))]" />
     </button>
   );
 
   const showTop = pos.scrollable && pos.far;
   return (
-    <div
-      aria-hidden={!pos.scrollable}
-      className={cn(
-        'pointer-events-none fixed bottom-2 right-1 z-40 flex flex-col items-center gap-2 transition-opacity duration-300',
-        pos.scrollable ? 'opacity-100' : 'opacity-0',
-      )}
-    >
-      {/* Back to top — appears once you've scrolled down */}
+    <>
+      {/* Back to top — floats in once you've scrolled down */}
       <button
         type="button"
         onClick={toTop}
@@ -122,30 +117,29 @@ export function ScrollControls({ targetRef }) {
         title="Back to top"
         tabIndex={showTop ? 0 : -1}
         className={cn(
-          'group relative grid h-10 w-10 place-items-center rounded-full',
+          'group fixed bottom-6 right-9 z-40 grid h-12 w-12 place-items-center rounded-full',
           'bg-gradient-to-br from-blue-500 to-indigo-600 text-white',
-          'shadow-lg shadow-indigo-500/40 ring-1 ring-white/25',
-          'transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/50 active:scale-90',
-          showTop ? 'pointer-events-auto translate-y-0 opacity-100' : 'translate-y-3 opacity-0',
+          'shadow-lg shadow-indigo-500/40 ring-1 ring-white/25 backdrop-blur',
+          'transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl hover:shadow-indigo-500/50 active:scale-90',
+          showTop ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0',
         )}
       >
         {/* soft pulsing halo for a bit of life */}
         <span className="absolute inset-0 rounded-full bg-indigo-400/30 opacity-0 transition group-hover:animate-ping group-hover:opacity-100" />
-        <ArrowUp size={19} strokeWidth={2.5} className="relative transition-transform duration-300 group-hover:-translate-y-0.5" />
+        <ArrowUp size={22} strokeWidth={2.5} className="relative transition-transform duration-300 group-hover:-translate-y-0.5" />
       </button>
 
-      {/* Up / Down — sits right under the page scrollbar */}
+      {/* Up / Down — in the gutter right under the page scrollbar, no background */}
       <div
+        aria-hidden={!pos.scrollable}
         className={cn(
-          'flex flex-col items-center gap-0.5 rounded-full p-1',
-          'bg-gradient-to-b from-blue-500 to-indigo-600 shadow-lg shadow-indigo-500/40 ring-1 ring-white/25',
-          pos.scrollable && 'pointer-events-auto',
+          'fixed bottom-1 right-0 z-40 flex w-[26px] flex-col transition-opacity duration-300',
+          pos.scrollable ? 'opacity-100' : 'pointer-events-none opacity-0',
         )}
       >
         {arrow(-1, ChevronUp, 'Scroll up', pos.atTop)}
-        <span className="h-px w-4 bg-white/30" />
         {arrow(1, ChevronDown, 'Scroll down', pos.atBottom)}
       </div>
-    </div>
+    </>
   );
 }

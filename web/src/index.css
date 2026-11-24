@@ -51,7 +51,7 @@
 
   /* Page scroller (<main>): the scrollbar stops above the floating scroll
      buttons (ScrollControls), so they sit right under it. */
-  .app-scroll::-webkit-scrollbar-track { margin-bottom: 136px; }
+  .app-scroll::-webkit-scrollbar-track { margin-bottom: 64px; }
 }
 
 @layer utilities {
