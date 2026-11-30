@@ -115,7 +115,7 @@ const TOOLS = [
   {
     label: 'Inventory Manager BETA',
     description: 'Inventory management — beta',
-    href: 'http://192.168.0.180:1218/',
+    href: 'http://192.168.0.211:1221/',
     icon: Warehouse,
     accent: 'primary',
     badge: 'NEW',
