@@ -15,6 +15,7 @@ import {
   FileEdit,
   ClipboardEdit,
   Boxes,
+  Contact,
   UserCog,
   ShieldAlert,
   Trophy,
@@ -50,6 +51,10 @@ export const routes = [
 
   // Item Sold Analysis — deep dive into what sold (managers + admin + viewer).
   { path: '/item-sold-analysis', label: 'Item Sold Analysis', icon: Boxes, group: 'Reports', built: true, home: true, roles: MGR },
+
+  // Customer Analysis — who buys, who comes back, who to win back (holds customer
+  // contact details, so owner-only until granted in Roles & Permissions).
+  { path: '/customer-analysis', label: 'Customer Analysis', icon: Contact, group: 'Reports', built: true, roles: ADMIN_ONLY, badge: 'NEW' },
 
   // Reports that salesperson IS allowed to see — no roles restriction
   { path: '/sales/performance', label: 'SalesPerson Performance', icon: TrendingUp, group: 'Reports', built: true, home: true },

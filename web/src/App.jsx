@@ -27,6 +27,7 @@ import PickupNew from '@/pages/PickupNew.jsx';
 import ZipAnalysis from '@/pages/ZipAnalysis.jsx';
 import HotButtonIssues from '@/pages/HotButtonIssues.jsx';
 import ServiceOrderNew from '@/pages/ServiceOrderNew.jsx';
+import CustomerAnalysis from '@/pages/CustomerAnalysis.jsx';
 
 // --- Forms ---
 import AssociateManagerForm from '@/pages/forms/AssociateManagerForm.jsx';
@@ -45,6 +46,7 @@ const built = {
   // Reports
   '/scr': <SCR />,
   '/item-sold-analysis': <ItemSoldAnalysis />,
+  '/customer-analysis': <CustomerAnalysis />,
   '/tracker': <TrackerReport />,
   '/mpr': <ManagerPerformance />,
   '/sales/performance': <SalesPerformance />,

@@ -9,6 +9,7 @@ import { queries } from './queries/index.js';
 import { runSql, runMysql, clearSqlCache } from './upstream.js';
 import { checkSelectOnly } from './sqlGuard.js';
 import { registerScrLegacy } from './scrLegacy.js';
+import { registerCustomers, clearCustomerCache } from './customers.js';
 import { requireAuth, requireRouteAccess, verifyGoogleCredential, issueAppToken } from './auth.js';
 import { ensureUser, readUsers, upsertUser, removeUser } from './users.js';
 import { readRoles, upsertRole, deleteRole, allowedRoutesFor } from './roles.js';
@@ -404,6 +405,7 @@ app.post('/api/sql', async (req, res) => {
 // next queries pull fresh data from the warehouse. Under /api → auth-guarded.
 app.post('/api/cache/clear', (req, res) => {
   clearSqlCache();
+  clearCustomerCache();
   res.json({ ok: true });
 });
 
@@ -425,6 +427,9 @@ app.post('/api/mysql', async (req, res) => {
 
 // Sales Comparison Report "Old design" — whitelisted proxy to the old page's queries.
 registerScrLegacy(app);
+
+// Customer Analysis — period summary, top customers, loyalty groups, win-back, search, profiles.
+registerCustomers(app);
 
 // ─── Serve the built React app (production) ─────────────────────────────────
 // Static assets first, then an SPA fallback so client-side routes (e.g.

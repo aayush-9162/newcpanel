@@ -151,6 +151,26 @@ export function useUpsReportQuery(path, params = {}, options = {}) {
   });
 }
 
+// Customer Analysis — answered by the server from its in-memory customer model.
+// `path` is e.g. 'overview', 'winback', 'profile'.
+export async function customersGet(path, params = {}) {
+  const clean = Object.fromEntries(Object.entries(params).filter(([, v]) => v != null && v !== ''));
+  const qs = new URLSearchParams(clean).toString();
+  const res = await authFetch(`/api/customers/${path}${qs ? `?${qs}` : ''}`);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.ok === false) throw new Error(json.message || json.error || `Customer data failed (${res.status})`);
+  return json;
+}
+
+export function useCustomersQuery(path, params = {}, options = {}) {
+  return useQuery({
+    queryKey: ['customers', path, params],
+    queryFn: () => customersGet(path, params),
+    staleTime: 10 * 60 * 1000,
+    ...options,
+  });
+}
+
 // PO Scrub Report — every tab of the Google sheet, via the Apps Script proxy.
 export async function poScrubGet(refresh = false) {
   const res = await authFetch(`/api/po-scrub${refresh ? '?refresh=1' : ''}`);
