@@ -151,6 +151,26 @@ export function useUpsReportQuery(path, params = {}, options = {}) {
   });
 }
 
+// User visits — the app reports each page it opens; the admin page reads the log.
+// Reporting is fire-and-forget: it must never slow down or break a page.
+export function trackVisit(path) {
+  try {
+    if (!getStoredToken()) return;
+    authFetch('/api/visits/track', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ path }),
+    }).catch(() => { /* ignore */ });
+  } catch { /* ignore */ }
+}
+
+export async function visitsGet(from, to) {
+  const res = await authFetch(`/api/visits?from=${from}&to=${to}`);
+  const json = await res.json().catch(() => ({}));
+  if (!res.ok || json.ok === false) throw new Error(json.message || json.error || `Visit log failed (${res.status})`);
+  return json;
+}
+
 // Customer Analysis — answered by the server from its in-memory customer model.
 // `path` is e.g. 'overview', 'winback', 'profile'.
 export async function customersGet(path, params = {}) {

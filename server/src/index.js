@@ -10,6 +10,7 @@ import { runSql, runMysql, clearSqlCache } from './upstream.js';
 import { checkSelectOnly } from './sqlGuard.js';
 import { registerScrLegacy } from './scrLegacy.js';
 import { registerCustomers, clearCustomerCache } from './customers.js';
+import { registerVisits } from './visits.js';
 import { requireAuth, requireRouteAccess, verifyGoogleCredential, issueAppToken } from './auth.js';
 import { ensureUser, readUsers, upsertUser, removeUser } from './users.js';
 import { readRoles, upsertRole, deleteRole, allowedRoutesFor } from './roles.js';
@@ -430,6 +431,9 @@ registerScrLegacy(app);
 
 // Customer Analysis — period summary, top customers, loyalty groups, win-back, search, profiles.
 registerCustomers(app);
+
+// User visits — the page-open log behind User Management → User Visits.
+registerVisits(app);
 
 // ─── Serve the built React app (production) ─────────────────────────────────
 // Static assets first, then an SPA fallback so client-side routes (e.g.

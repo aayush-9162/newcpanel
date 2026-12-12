@@ -28,6 +28,7 @@ import ZipAnalysis from '@/pages/ZipAnalysis.jsx';
 import HotButtonIssues from '@/pages/HotButtonIssues.jsx';
 import ServiceOrderNew from '@/pages/ServiceOrderNew.jsx';
 import CustomerAnalysis from '@/pages/CustomerAnalysis.jsx';
+import UserVisits from '@/pages/UserVisits.jsx';
 
 // --- Forms ---
 import AssociateManagerForm from '@/pages/forms/AssociateManagerForm.jsx';
@@ -42,6 +43,7 @@ const built = {
   '/vendors': <Vendors />,
   '/dashboard': <Dashboard />,
   '/admin': <Admin />,
+  '/admin/visits': <UserVisits />,
 
   // Reports
   '/scr': <SCR />,

@@ -16,6 +16,7 @@ import {
   ClipboardEdit,
   Boxes,
   Contact,
+  Activity,
   UserCog,
   ShieldAlert,
   Trophy,
@@ -45,6 +46,9 @@ export const routes = [
   { path: '/vendors',     label: 'Vendors & Price Sheets', icon: Home, group: 'Hidden', built: true },
   { path: '/dashboard',   label: 'Dashboard',     icon: LayoutDashboard, group: 'Home', built: true, home: true, roles: ['admin', 'viewer'] },
   { path: '/admin',       label: 'User Management', icon: UserCog,       group: 'Home', built: true, roles: ADMIN_ONLY },
+  // Opened from the User Management header — not in the sidebar. Whoever may open
+  // User Management may open this (see isRouteAllowed).
+  { path: '/admin/visits', label: 'User Visits',    icon: Activity,      group: 'Hidden', built: true, roles: ADMIN_ONLY },
 
   // Sales Comparison Report — pinned to the top of Reports (admin + manager).
   { path: '/scr',               label: 'Sales Comparison Report', icon: TrendingUp, group: 'Reports', built: true, home: true, roles: ['admin', 'manager'] },
@@ -98,6 +102,7 @@ export const routes = [
 export function isRouteAllowed(routePath, allowedRoutes) {
   // Quick Access and the vendor directory it links to are open to any signed-in user.
   if (routePath === '/' || routePath === '/vendors') return true;
+  if (routePath === '/admin/visits') routePath = '/admin';   // part of User Management
   if (allowedRoutes === '*' || allowedRoutes === true) return true;
   return Array.isArray(allowedRoutes) && allowedRoutes.includes(routePath);
 }
@@ -105,7 +110,7 @@ export function isRouteAllowed(routePath, allowedRoutes) {
 // Routes an admin may toggle per role in the /admin permissions matrix.
 // Excludes only '/' (Quick Access is always on). User Management ('/admin') and
 // Tracker Report ('/tracker') ARE listed so they can be granted when needed.
-export const PERMISSIONABLE_ROUTES = routes.filter((r) => r.path !== '/' && r.path !== '/vendors');
+export const PERMISSIONABLE_ROUTES = routes.filter((r) => r.path !== '/' && r.path !== '/vendors' && r.path !== '/admin/visits');
 
 // External links shown in the topbar on every page. (Cleared — these tools are
 // launched from the Quick Access portal instead.)

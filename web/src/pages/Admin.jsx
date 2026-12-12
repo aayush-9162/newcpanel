@@ -2,6 +2,7 @@
 // Backed by server/data/users.json and server/data/roles.json.
 
 import { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Topbar } from '@/components/Topbar';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Button } from '@/components/ui/Button';
@@ -14,7 +15,7 @@ import { PERMISSIONABLE_ROUTES } from '@/routes';
 import { useAuth } from '@/auth/AuthProvider';
 import {
   UserCog, UserPlus, Trash2, ShieldCheck, RefreshCw, Search, Loader2,
-  SlidersHorizontal, Plus, Lock, X,
+  SlidersHorizontal, Plus, Lock, X, Activity,
 } from 'lucide-react';
 import { cn } from '@/lib/cn';
 
@@ -132,7 +133,19 @@ export default function Admin() {
 
   return (
     <>
-      <Topbar title="User Management" subtitle={`${users.length} user${users.length === 1 ? '' : 's'} · ${roles.length} roles`} />
+      <Topbar
+        title="User Management"
+        subtitle={`${users.length} user${users.length === 1 ? '' : 's'} · ${roles.length} roles`}
+        actions={(
+          <Link
+            to="/admin/visits"
+            title="Who used CFC Hub, how often, and what they opened"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-card px-3 py-1.5 text-xs font-semibold text-fg/80 transition hover:bg-muted hover:text-fg"
+          >
+            <Activity size={14} className="text-primary" /> User Visits
+          </Link>
+        )}
+      />
 
       <div className="flex flex-1 flex-col gap-5 p-5 animate-fade-in">
         {/* Control bar — role chips double as filters for the Access List below */}

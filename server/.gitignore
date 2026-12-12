@@ -13,3 +13,4 @@ _q.mjs
 # box: roles.js reseeds roles.json; users.js seeds users.json from SEED_SUPERADMINS.
 data/roles.json
 data/users.json
+data/visits.jsonl

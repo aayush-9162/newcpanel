@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Sidebar } from './Sidebar.jsx';
 import { ScrollControls } from './ScrollControls.jsx';
+import { trackVisit } from '@/lib/api';
 
 // Wide reports that read best full width — the sidebar closes to its icon rail
 // when one of these opens (it can still be opened with the toggle).
@@ -18,6 +19,7 @@ export function Layout() {
   useEffect(() => {
     mainRef.current?.scrollTo(0, 0);
     setCollapsed(WIDE_ROUTES.includes(pathname));
+    trackVisit(pathname);   // log the page open for User Management → User Visits
   }, [pathname]);
 
   return (
